@@ -1,0 +1,96 @@
+{
+  "footer": "github-butler · github.com/brettyandell/github-butler",
+  "theme": {
+    "background": "#2b1d14",
+    "panel": "#1c1310",
+    "border": "#4a3525",
+    "heading": "#f4e6c9",
+    "text": "#c9b89c",
+    "muted": "#8f7d64",
+    "accent": "#d9752a",
+    "label": "#d9752a",
+    "stripes": [
+      "#e8a33c",
+      "#d9752a",
+      "#b8462b",
+      "#793a29"
+    ],
+    "sans": "\"DejaVu Sans\", Verdana, \"Bitstream Vera Sans\", sans-serif",
+    "mono": "\"DejaVu Sans Mono\", Consolas, Menlo, monospace"
+  },
+  "slides": [
+    {
+      "name": "cover",
+      "layout": "hero",
+      "label": "Open source · agent skill",
+      "title": "See your repo on GitHub *before* you push it.",
+      "sub": "github-butler previews it, checks it for things you'd rather not publish, and puts it on GitHub only when you say yes.",
+      "image": "../../.github/assets/github-butler-mascot.svg",
+      "imageWidth": 780
+    },
+    {
+      "name": "preview",
+      "layout": "screens",
+      "label": "1 · Preview",
+      "title": "Desktop and phone, *before* you push.",
+      "sub": "The README goes through GitHub's own renderer; the page around it is drawn to match github.com, at desktop width and true phone width.",
+      "images": [
+        "../images/repo-desktop.png",
+        "../images/repo-phone.png"
+      ]
+    },
+    {
+      "name": "scan",
+      "layout": "code",
+      "label": "2 · Prepare",
+      "title": "It finds what you'd rather *not* publish.",
+      "sub": "Personal emails, home-folder paths, tokens, AI co-author lines, scripts that won't run after cloning, links that break on GitHub.",
+      "code": "$ node scan.mjs my-project\nERROR local-path  docs/setup.md:14\nERROR ai-credit   commit 1a2b3c4\nERROR exec-bit    install.sh is 100644\nwarn  email       CONTRIBUTING.md:3\n$ node links.mjs my-project\nCASE  docs/Guide.md#setup\nFix, re-run, then ship.",
+      "codeNote": "Sample output on a made-up project."
+    },
+    {
+      "name": "publish",
+      "layout": "steps",
+      "label": "3 · Publish",
+      "title": "Nothing goes public until *you* say yes.",
+      "sub": "One approval. Then it runs the steps in order, and stops if any of them fails.",
+      "steps": [
+        [
+          "Preflight",
+          "scan, links, tests, identity"
+        ],
+        [
+          "Private push",
+          "the repo starts private"
+        ],
+        [
+          "CI has to pass",
+          "or it stays private"
+        ],
+        [
+          "Public + settings",
+          "About, topics, labels"
+        ],
+        [
+          "Release",
+          "tag and notes"
+        ],
+        [
+          "Verify",
+          "read back what is live"
+        ]
+      ]
+    },
+    {
+      "name": "get-it",
+      "layout": "cta",
+      "label": "Free and open source",
+      "title": "Your repo, *served perfectly.*",
+      "sub": "An agent skill with no packages to install. It needs only Node.js, the GitHub CLI and a browser. MIT licensed.",
+      "image": "../../.github/assets/github-butler-icon-512.png",
+      "imageWidth": 360,
+      "url": "github.com/brettyandell/github-butler",
+      "credit": "Created by Brett Yandell"
+    }
+  ]
+}

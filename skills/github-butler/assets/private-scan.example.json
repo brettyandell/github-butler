@@ -1,0 +1,48 @@
+{
+  "patterns": [
+    {
+      "id": "owner-private",
+      "pattern": "Real Name|real\\.name@example\\.com",
+      "flags": "i",
+      "message": "the owner's real name or personal email",
+      "private": true
+    },
+    {
+      "id": "owner-private",
+      "pattern": "MyPC|My User Folder",
+      "message": "the machine or user folder name (case-sensitive: ordinary prose may use the same words in lower case)",
+      "private": true
+    },
+    {
+      "id": "owner-private",
+      "pattern": "123 Example Street|\\b90210\\b",
+      "flags": "i",
+      "message": "a home address or a real place from the owner's own data",
+      "private": true
+    }
+  ],
+  "names": [
+    {
+      "wrong": "MyProject",
+      "right": "my-project"
+    }
+  ],
+  "expectAuthor": "owner <owner@users.noreply.github.com>",
+  "allow": [
+    {
+      "rule": "owner-private",
+      "path": "LICENSE",
+      "text": "Real Name"
+    },
+    {
+      "rule": "owner-private",
+      "path": "README.md",
+      "text": "Created by"
+    },
+    {
+      "rule": "owner-private",
+      "path": "package.json",
+      "text": "Real Name"
+    }
+  ]
+}

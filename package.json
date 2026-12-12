@@ -1,0 +1,18 @@
+{
+  "name": "github-butler",
+  "version": "1.0.0",
+  "private": true,
+  "description": "github-butler: an agent skill that previews how a repository will look on GitHub and prepares it for its first public push.",
+  "author": "Brett Yandell",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test tests/preview.test.mjs tests/scan-links.test.mjs tests/tools.test.mjs tests/social.test.mjs",
+    "scan": "node skills/github-butler/scripts/scan.mjs .",
+    "links": "node skills/github-butler/scripts/links.mjs .",
+    "preview": "node skills/github-butler/scripts/preview.mjs ."
+  }
+}

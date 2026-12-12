@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Node ${{ matrix.node }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        node: [18, 20, 22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Run the tests
+        run: npm test
+      - name: Scan this repository for private data and AI credits
+        run: node skills/github-butler/scripts/scan.mjs . --no-history
+      - name: Check the Markdown links
+        run: node skills/github-butler/scripts/links.mjs .
+      - name: Install with the shell installer
+        if: runner.os != 'Windows'
+        run: |
+          HOME="$RUNNER_TEMP/home" bash ./install.sh all
+          test -f "$RUNNER_TEMP/home/.claude/skills/github-butler/SKILL.md"
+      - name: Install with the PowerShell installer
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          ./install.ps1 -Destination "$env:RUNNER_TEMP\skills"
+          if (-not (Test-Path "$env:RUNNER_TEMP\skills\github-butler\SKILL.md")) { exit 1 }

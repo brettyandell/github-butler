@@ -1,0 +1,13 @@
+{
+  "name": "github-butler",
+  "description": "The github-butler skill: GitHub previews rendered by GitHub's own Markdown renderer, pre-publish checks and an approval-gated publish pipeline.",
+  "owner": { "name": "Brett Yandell" },
+  "plugins": [
+    {
+      "name": "github-butler",
+      "source": "./",
+      "description": "github-butler: preview how a repository will look on GitHub, prepare it for its first public push, and publish it with the owner's approval.",
+      "author": { "name": "Brett Yandell", "url": "https://github.com/brettyandell" }
+    }
+  ]
+}

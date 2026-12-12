@@ -1,0 +1,22 @@
+/* github-butler colours and type. Dark is the only theme. */
+:root {
+  --gb-espresso: #2b1d14;
+  --gb-ink: #1c1310;
+  --gb-cream: #f4e6c9;
+  --gb-sand: #c9b89c;
+  --gb-amber: #e8a33c;
+  --gb-orange: #d9752a;
+  --gb-rust: #b8462b;
+  --gb-maroon: #793a29;
+  --gb-blue: #1f6feb;
+  --gb-sky: #59a6ff;
+  --gb-border: #4a3525;
+  --gb-font: "DejaVu Sans", Verdana, "Bitstream Vera Sans", sans-serif;
+  --gb-mono: "DejaVu Sans Mono", Consolas, Menlo, monospace;
+}
+.gb { background: var(--gb-espresso); color: var(--gb-sand); font-family: var(--gb-font); }
+.gb h1, .gb h2, .gb h3 { color: var(--gb-cream); font-weight: 700; }
+.gb a { color: var(--gb-amber); }
+.gb .gb-label { font-family: var(--gb-mono); font-weight: 700; text-transform: uppercase; letter-spacing: .16em; color: var(--gb-orange); }
+.gb .gb-panel { background: var(--gb-ink); border: 1px solid var(--gb-border); border-radius: 12px; }
+.gb .gb-stripes { height: 37px; background: linear-gradient(var(--gb-amber) 0 7.5px, transparent 7.5px 10.5px, var(--gb-orange) 10.5px 17.5px, transparent 17.5px 20.5px, var(--gb-rust) 20.5px 27.5px, transparent 27.5px 30.5px, var(--gb-maroon) 30.5px 37px); }

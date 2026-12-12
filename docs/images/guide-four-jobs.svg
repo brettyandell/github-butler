@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 612" width="520" height="612" role="img" aria-labelledby="t d">
+  <title id="t">The four jobs of github-butler</title>
+  <desc id="d">1 Preview with preview.mjs. 2 Prepare with scan.mjs, links.mjs, rehearse.mjs and fresh-repo.mjs. Then you approve in chat. 3 Publish with publish.ps1 or publish.sh. 4 Announce with social.mjs; you post it yourself.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#C9B89C"/></marker></defs>
+  <rect width="520" height="612" fill="#2B1D14"/>
+  <g font-family="DejaVu Sans, Verdana, sans-serif">
+    <rect x="16" y="16" width="488" height="120" rx="12" fill="#1C1310" stroke="#4A3525"/>
+    <rect x="16" y="16" width="7" height="120" rx="3" fill="#E8A33C"/>
+    <text x="38" y="44" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="13" font-weight="700" letter-spacing="2" fill="#D9752A">1 · PREVIEW</text>
+    <text x="38" y="72" font-size="20" font-weight="700" fill="#F4E6C9">See it as GitHub will show it</text>
+    <text x="38" y="97" font-size="15" fill="#C9B89C">desktop and phone, dark or light, a gallery</text>
+    <text x="38" y="121" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="13" fill="#E8A33C">preview.mjs</text>
+    <line x1="260" y1="136" x2="260" y2="166" stroke="#C9B89C" stroke-width="2" marker-end="url(#a)"/>
+    <rect x="16" y="168" width="488" height="120" rx="12" fill="#1C1310" stroke="#4A3525"/>
+    <rect x="16" y="168" width="7" height="120" rx="3" fill="#D9752A"/>
+    <text x="38" y="196" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="13" font-weight="700" letter-spacing="2" fill="#D9752A">2 · PREPARE</text>
+    <text x="38" y="224" font-size="20" font-weight="700" fill="#F4E6C9">Make it safe to publish</text>
+    <text x="38" y="249" font-size="15" fill="#C9B89C">scan, links, fresh-clone CI rehearsal</text>
+    <text x="38" y="273" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="13" fill="#E8A33C">scan.mjs · links.mjs · rehearse.mjs · fresh-repo.mjs</text>
+    <line x1="260" y1="288" x2="260" y2="318" stroke="#C9B89C" stroke-width="2" marker-end="url(#a)"/>
+    <text x="272" y="309" font-size="13" font-weight="700" fill="#E8A33C">you approve in chat</text>
+    <rect x="16" y="320" width="488" height="120" rx="12" fill="#1C1310" stroke="#4A3525"/>
+    <rect x="16" y="320" width="7" height="120" rx="3" fill="#B8462B"/>
+    <text x="38" y="348" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="13" font-weight="700" letter-spacing="2" fill="#D9752A">3 · PUBLISH</text>
+    <text x="38" y="376" font-size="20" font-weight="700" fill="#F4E6C9">Private first, public after CI</text>
+    <text x="38" y="401" font-size="15" fill="#C9B89C">stops and stays private if CI fails</text>
+    <text x="38" y="425" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="13" fill="#E8A33C">publish.ps1 · publish.sh</text>
+    <line x1="260" y1="440" x2="260" y2="470" stroke="#C9B89C" stroke-width="2" marker-end="url(#a)"/>
+    <rect x="16" y="472" width="488" height="120" rx="12" fill="#1C1310" stroke="#4A3525"/>
+    <rect x="16" y="472" width="7" height="120" rx="3" fill="#793A29"/>
+    <text x="38" y="500" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="13" font-weight="700" letter-spacing="2" fill="#D9752A">4 · ANNOUNCE</text>
+    <text x="38" y="528" font-size="20" font-weight="700" fill="#F4E6C9">A LinkedIn post and carousel</text>
+    <text x="38" y="553" font-size="15" fill="#C9B89C">slides, PDF, feed preview; you post it</text>
+    <text x="38" y="577" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="13" fill="#E8A33C">social.mjs</text>
+  </g>
+</svg>

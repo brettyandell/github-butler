@@ -1,0 +1,18 @@
+{
+  "name": "github-butler",
+  "tagline": "Your repo, served perfectly.",
+  "colors": {
+    "espresso": "#2b1d14", "ink": "#1c1310", "cream": "#f4e6c9", "sand": "#c9b89c",
+    "amber": "#e8a33c", "orange": "#d9752a", "rust": "#b8462b", "maroon": "#793a29",
+    "blue": "#1f6feb", "sky": "#59a6ff", "border": "#4a3525"
+  },
+  "sequence": ["amber", "orange", "rust", "maroon"],
+  "type": {
+    "display": "DejaVu Sans Bold",
+    "label": "DejaVu Sans Mono Bold, upper case, letter-spacing 0.16em",
+    "body": "DejaVu Sans Book",
+    "stackSans": "\"DejaVu Sans\", Verdana, \"Bitstream Vera Sans\", sans-serif",
+    "stackMono": "\"DejaVu Sans Mono\", Consolas, Menlo, monospace"
+  },
+  "badge": { "labelColor": "2B1D14", "color": "B8462B" }
+}

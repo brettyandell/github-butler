@@ -1,0 +1,6 @@
+{
+  "allow": [
+    { "rule": "local-path", "path": "README.md", "text": "C:\\Users\\jane" },
+    { "rule": "email", "path": "README.md", "text": "jane@mailbox.test" }
+  ]
+}

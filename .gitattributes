@@ -1,0 +1,8 @@
+# Text is stored and checked out with LF everywhere, except PowerShell scripts, which Windows tools
+# expect with CRLF. Images are binary.
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.png binary
+*.jpg binary
+*.ico binary
+*.zip binary

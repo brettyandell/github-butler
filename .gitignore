@@ -1,0 +1,28 @@
+# Preview output made while working (the README images in docs/images are committed on purpose).
+/preview/
+/out/
+/github-preview-*/
+
+# A publish config or private scan patterns copied into the repo by mistake. Keep them outside it.
+/publish.json
+/*private*.json
+
+# Node and build output
+node_modules/
+dist/
+/*.zip
+.env
+.env.*
+!.env.example
+npm-debug.log*
+
+# OS and editor leftovers
+.DS_Store
+Thumbs.db
+desktop.ini
+*.bak
+*.orig
+*.swp
+*~
+.vscode/
+.idea/

@@ -1,0 +1,10 @@
+{
+  "name": "github-butler",
+  "version": "1.0.0",
+  "description": "github-butler: preview how a repository will look on GitHub before it is pushed, prepare it for its first public push, and publish it only with the owner's approval.",
+  "author": { "name": "Brett Yandell", "url": "https://github.com/brettyandell" },
+  "homepage": "https://github.com/brettyandell/github-butler",
+  "repository": "https://github.com/brettyandell/github-butler",
+  "license": "MIT",
+  "keywords": ["github", "readme", "preview", "open-source", "release", "publishing"]
+}

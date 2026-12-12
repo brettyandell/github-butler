@@ -1,0 +1,29 @@
+{
+  "repo": "/full/path/to/the/project",
+  "slug": "owner/name",
+  "branch": "main",
+  "tag": "v1.0.0",
+  "title": "name 1.0.0",
+  "notesFile": "release-notes.md",
+  "assets": [],
+  "about": "One sentence that says what it is and who it is for.",
+  "website": "",
+  "topics": ["topic-one", "topic-two"],
+  "identity": { "name": "owner", "email": "owner@users.noreply.github.com" },
+  "expectCommits": 1,
+  "executables": ["install.sh"],
+  "checks": ["npm test"],
+  "scanConfig": "private-scan.json",
+  "labels": [
+    { "name": "documentation", "color": "0075CA", "description": "Improvements or additions to documentation" }
+  ],
+  "settings": {
+    "issues": true,
+    "wiki": false,
+    "projects": false,
+    "discussions": false,
+    "deleteBranchOnMerge": true,
+    "privateVulnerabilityReporting": true
+  },
+  "socialPreview": ".github/assets/social-preview.png"
+}
