@@ -1,0 +1,44 @@
+{
+  "repo": "/full/path/to/the/project",
+  "message": "commit-message.txt",
+  "amend": false,
+  "tag": "v1.1.0",
+  "tagMessage": "my-tool 1.1.0",
+  "images": [
+    {
+      "args": [
+        ".",
+        "--widths",
+        "desktop",
+        "--crop",
+        "1010",
+        "--slug",
+        "owner/name",
+        "--about",
+        "One sentence.",
+        "--topics",
+        "topic-one,topic-two",
+        "--ci-standin"
+      ],
+      "copy": {
+        "README-repo-desktop.png": "docs/images/repo-desktop.png"
+      }
+    }
+  ],
+  "slides": [],
+  "scanConfig": "private-scan.json",
+  "expectAuthor": "owner <owner@users.noreply.github.com>",
+  "checks": [
+    "npm test"
+  ],
+  "after": [
+    "powershell -ExecutionPolicy Bypass -File install.ps1"
+  ],
+  "same": [
+    [
+      "skills/my-tool",
+      "~/.claude/skills/my-tool"
+    ]
+  ],
+  "publishConfig": ""
+}

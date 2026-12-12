@@ -11,6 +11,7 @@ skills/github-butler/
   scripts/links.mjs             relative links and anchors as GitHub resolves them
   scripts/rehearse.mjs          fresh-clone CI rehearsal
   scripts/fresh-repo.mjs        clean history in a new folder
+  scripts/release-prep.mjs      images, commit, tag, installer and every check for a release, in one run
   scripts/publish.ps1|.sh       the one-approval publish pipeline
   scripts/social.mjs            LinkedIn carousel slides, PDF and feed preview
   assets/                       config templates
@@ -51,6 +52,8 @@ The repository page stand-in in `preview.mjs` (`repoPage`) follows measurements 
 3. Update `repoPage`'s CSS and the numbers and date in `references/github-rendering.md`, then preview a repository and compare the two side by side.
 
 ## Release checklist
+
+Steps 1 to 4 and 7 to 9 run in one command with [`release-prep.mjs`](../skills/github-butler/scripts/release-prep.mjs) (see [Publish: later releases](publish.md#later-releases)); the steps below are what it does, for doing them by hand.
 
 1. `npm test` passes, and `GITHUB_BUTLER_LIVE=1 npm test` passes on a machine with `gh` and a browser.
 2. `node skills/github-butler/scripts/scan.mjs . --config <private patterns outside the repo> --strict` reports no errors or warnings (the publish preflight uses `--strict` too).

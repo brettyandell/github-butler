@@ -42,7 +42,7 @@ The **[install guide](docs/install.md)** covers checking the prerequisites, othe
 <p align="center"><img src="docs/images/guide-four-jobs.svg" width="520" alt="The four jobs in order. 1 Preview: see it as GitHub will show it (preview.mjs). 2 Prepare: make it safe to publish (scan.mjs, links.mjs, rehearse.mjs, fresh-repo.mjs). Then you approve in chat. 3 Publish: private first, public after CI (publish.ps1, publish.sh). 4 Announce: a LinkedIn post and carousel; you post it (social.mjs)."></p>
 
 - **[Preview](docs/preview.md):** renders the README and any Markdown file with GitHub's own renderer, and draws the repository page around it. Captures desktop and phone images, dark or light, plus a gallery page.
-- **[Prepare](docs/prepare.md):** a checklist with tools: a scan for private data, secrets and AI credits; a link and anchor check; a fresh-clone CI rehearsal; a clean history if needed.
+- **[Prepare](docs/prepare.md):** a checklist with tools: a scan for private data, secrets and AI credits; a link and anchor check; a fresh-clone CI rehearsal; a clean history if needed. `release-prep.mjs` then renders the images, commits, tags, reinstalls and runs every check in one go.
 - **[Publish](docs/publish.md):** only after you approve in chat. Creates the repository private, pushes, waits for CI, then makes it public, applies settings and publishes the release. If CI fails, it stays private.
 - **[Announce](docs/announce.md):** the agent drafts a LinkedIn post in your voice and renders a branded carousel (PNGs and a PDF) and a feed preview. You edit and post it yourself.
 

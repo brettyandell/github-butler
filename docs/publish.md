@@ -95,7 +95,15 @@ GitHub has no API for the social preview image. Upload it by hand under **Settin
 
 ## Later releases
 
-Once the repository is public, never amend or force-push. Bump the version, commit, tag, rehearse, push `main`, wait for CI, then push the tag and create the release. The exact commands are in [`references/gh-recipes.md`](../skills/github-butler/references/gh-recipes.md#later-releases-the-repository-is-already-public). The publish scripts cover the first release only.
+Once the repository is public, never amend or force-push. Bump the version and the CHANGELOG, then prepare the release locally in one run:
+
+```bash
+node <skill>/scripts/release-prep.mjs /path/outside/the/repo/release-prep.json
+```
+
+It renders the README images and slides, makes a **new** commit from your message file, re-renders the images that show the commit and folds them into it, tags, runs the installer, and checks everything side by side: strict scan, links, a fresh-clone rehearsal, the installed copy, and publish preflight for a first release. It refuses to amend a pushed commit or move a published tag, and pushes nothing; `--dry-run` shows the plan. Copy [`assets/release-prep.example.json`](../skills/github-butler/assets/release-prep.example.json) to start.
+
+Then, with the owner's approval: push `main`, wait for CI, push the tag and create the release. The exact commands are in [`references/gh-recipes.md`](../skills/github-butler/references/gh-recipes.md#later-releases-the-repository-is-already-public). The publish scripts cover the first release only.
 
 ## What has run live
 

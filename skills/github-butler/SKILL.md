@@ -4,7 +4,7 @@ description: github-butler. Preview how a repository will look on GitHub before 
 license: MIT
 metadata:
   author: Brett Yandell
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # github-butler
@@ -61,7 +61,7 @@ node <scripts>/fresh-repo.mjs <old folder> <new folder> --name <login> --email <
 - `fresh-repo.mjs` starts a clean history when the old one holds private data or AI trailers. It leaves the old folder untouched as the archive.
 - Then do the parts no script can: the docs truth pass (run every command the docs show, in a scratch copy with `HOME`/`USERPROFILE` redirected), status honesty, community files, About text, topics, social image and release notes. All of it is in the checklist. `references/presentation.md` has README layout patterns that worked.
 - Keep the pace honest: run independent checks (rehearsals on each OS, the preview render) in parallel, give one time estimate with what it depends on, and do not end a turn just to wait for an optional review.
-- Finish with one commit (message from a file, `git commit -F <file>`), one annotated tag, and a preview of the committed state for the owner to approve.
+- Finish with one commit (message from a file, `git commit -F <file>`), one annotated tag, and a preview of the committed state for the owner to approve. `scripts/release-prep.mjs <release-prep.json>` does that local part in one run: it renders the README images and slides, commits, re-renders the images that show the commit and folds them in, tags, runs the installer, and then runs the strict scan, link check, fresh-clone rehearsal, installed-copy comparison and (first release) publish preflight side by side. It never amends a pushed commit or moves a published tag, and it pushes nothing. The config format is in `--help`; `assets/release-prep.example.json` is a template.
 
 ## Job 3: Publish (only after the owner approves in chat)
 
@@ -72,7 +72,7 @@ node <scripts>/fresh-repo.mjs <old folder> <new folder> --name <login> --email <
 5. If CI fails while the repository is private: fix the problem, amend the single commit (`git commit --amend -F <file>`), then run `-Stage repush` (it re-runs preflight before the force push) and `-Stage ci`. After a green run, run `-Stage public`, `-Stage release` and `-Stage verify`. The repository stays private until CI is green.
 6. Tell the owner the manual step GitHub has no API for: upload the social preview image (1280 x 640) under Settings > General > Social preview.
 
-Do not hide a failing stage behind `| tail` or `| Out-Null`: chain stages on their exit codes. Later releases of a public repository never amend or force-push; see `references/gh-recipes.md`. Commands, flags and recovery: `references/gh-recipes.md`.
+Do not hide a failing stage behind `| tail` or `| Out-Null`: chain stages on their exit codes. Later releases of a public repository never amend or force-push: prepare them with `release-prep.mjs` (a new commit and tag), then, with the owner's approval, push `main`, wait for CI, push the tag and create the release; see `references/gh-recipes.md`. Commands, flags and recovery: `references/gh-recipes.md`.
 
 Status (2026-12-12): every GitHub stage of the project-specific script this pipeline came from ran live once: private push, CI wait, public, settings, release and verify. The generalised scripts here: preflight run, signed in, on test repositories and on github-butler itself; the approval, origin and tag guards tested offline against a local remote. Their GitHub stages have not yet been run live, and `repush` has never been run.
 
