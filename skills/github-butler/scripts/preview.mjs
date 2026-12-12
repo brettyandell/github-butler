@@ -38,7 +38,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-export const VERSION = '1.1.0';
+export const VERSION = '1.1.1';
 export const MEASURED = '2026-12-12';
 export const CSS_VERSION = '5.8.1';
 export const VIEWS = {

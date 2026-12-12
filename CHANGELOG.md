@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1 - 2026-12-12
+
+- `social.mjs`: the URL on a `cta` slide was drawn small and in the wrong font, because a font stack with double quotes was put inside a `style="..."` attribute and ended it early. Font stacks now go only into the stylesheet, and a test checks that no style attribute contains one.
+
 ## 1.1.0 - 2026-12-12
 
 - `release-prep.mjs`: the local part of a release in one command. It renders the README images and slides, commits, re-renders the images that show the commit and folds them into the same commit, tags, runs post-commit commands such as the installer, then runs the strict scan, link check, fresh-clone rehearsal, folder comparisons and (for a first release) publish preflight side by side. It refuses to amend a pushed commit or move a published tag, and pushes nothing.

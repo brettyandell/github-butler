@@ -110,3 +110,12 @@ test('command line: preview refuses unknown options', () => {
   assert.equal(run.status, 2);
   assert.match(run.stderr, /Unknown argument|needs a value/);
 });
+
+test('slides: font stacks never go into a style attribute (their quotes would end it)', () => {
+  const dir = tempDir('quotes');
+  fs.writeFileSync(path.join(dir, 'a.png'), png);
+  const spec = loadSpec(write(dir, 's.json', JSON.stringify({ theme: { mono: '"DejaVu Sans Mono", Consolas, monospace', sans: '"DejaVu Sans", Verdana' }, slides: [{ layout: 'cta', title: 't', image: 'a.png', url: 'github.com/o/r', credit: 'Me' }] })));
+  const html = slideHtml(spec, spec.slides[0], 0);
+  for (const found of html.matchAll(/style="([^"]*)"/g)) assert.ok(!/DejaVu|Consolas|Verdana/.test(found[1]), found[1]);
+  assert.match(html, /<p class="cta-url">github\.com\/o\/r<\/p>/);
+});

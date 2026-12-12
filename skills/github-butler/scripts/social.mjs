@@ -84,7 +84,9 @@ ${t.stripes.length ? '' : `.foot{border-top:1px solid ${t.border};padding-top:24
 .code{position:absolute;left:80px;right:80px;top:600px;padding:34px 36px;font:400 24px/1.75 ${t.mono};white-space:pre;overflow:hidden}.code .hi{color:${t.accent}}
 .steps{position:absolute;left:80px;right:80px;top:470px;display:flex;flex-direction:column;gap:16px;font-size:30px;color:${t.heading}}
 .step{display:flex;align-items:center;gap:24px;padding:16px 28px}.step i{width:18px;height:48px;border-radius:4px;flex:none}.step span{color:${t.text};font-size:24px;margin-left:auto;text-align:right}
-.note{position:absolute;left:80px;font-size:20px;color:${t.muted};margin:0}`;
+.note{position:absolute;left:80px;font-size:20px;color:${t.muted};margin:0}
+.cta-url{position:absolute;left:0;right:0;top:980px;text-align:center;font:700 34px/1.3 ${t.mono};color:${t.heading};margin:0}`;
+// Font stacks contain double quotes, so they only ever go into the <style> block, never into a style="..." attribute.
 }
 
 function footer(spec, number) {
@@ -113,7 +115,7 @@ export function slideHtml(spec, slide, index) {
   }
   if (slide.layout === 'cta') {
     body = `${slide.src ? `<img src="${slide.src}" alt="" style="position:absolute;left:50%;transform:translateX(-50%);top:560px;width:${Number(slide.imageWidth) || 360}px;border-radius:64px">` : ''}
-${slide.url ? `<p style="position:absolute;left:0;right:0;top:980px;text-align:center;font:700 34px/1.3 ${t.mono};color:${t.heading};margin:0">${esc(slide.url)}</p>` : ''}
+${slide.url ? `<p class="cta-url">${esc(slide.url)}</p>` : ''}
 ${slide.credit ? `<p style="position:absolute;left:0;right:0;top:1040px;text-align:center;font-size:26px;margin:0">${esc(slide.credit)}</p>` : ''}`;
   }
   return `<div class="c">${head}${body}${footer(spec, index + 1)}</div>`;
